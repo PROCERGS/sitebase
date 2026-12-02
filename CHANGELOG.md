@@ -1,5 +1,11 @@
 # Changes
 
+## 1.4.1 (2026-12-01)
+
+### Fix
+ - Backend: prevent Datadog formatter errors during startup
+ - Frontend: upgrade cross-spawn
+
 ## 1.4.0 (2026-11-17)
 
 ### Added
