@@ -20,6 +20,10 @@ GENERIC_FORMAT = (
     "[%(name)s:%(lineno)s] (%(threadName)s) %(message)s"
 )
 GENERIC_DATEFMT = "%Y-%m-%dT%H:%M:%S%z"
+GENERIC_DEFAULTS = (
+    '{"dd.service": "", "dd.env": "", '
+    '"dd.trace_id": "0", "dd.span_id": "0"}'
+)
 
 
 def _section_starts(lines: list[str]) -> list[tuple[int, str]]:
@@ -145,6 +149,12 @@ def _ensure_logging_format(lines: list[str]) -> list[str]:
         GENERIC_FORMATTER_SECTION,
         "datefmt",
         GENERIC_DATEFMT,
+    )
+    lines = _set_section_option(
+        lines,
+        GENERIC_FORMATTER_SECTION,
+        "defaults",
+        GENERIC_DEFAULTS,
     )
     return _set_section_option(
         lines,

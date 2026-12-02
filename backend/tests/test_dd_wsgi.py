@@ -13,7 +13,6 @@ def test_filter_enables_datadog_logging_injection(monkeypatch):
 
     assert calls == [{"logging": True}]
 
-
 def test_filter_returns_original_application_when_tracing_is_not_enabled(
     monkeypatch,
 ):

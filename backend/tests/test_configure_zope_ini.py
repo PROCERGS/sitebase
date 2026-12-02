@@ -61,6 +61,10 @@ def test_configure_zope_ini_adds_datadog_filter_and_pipeline_entry(tmp_path):
         "[%(name)s:%(lineno)s] (%(threadName)s) %(message)s\n"
     ) in configured
     assert "datefmt = %Y-%m-%dT%H:%M:%S%z\n" in configured
+    assert (
+        'defaults = {"dd.service": "", "dd.env": "", '
+        '"dd.trace_id": "0", "dd.span_id": "0"}\n'
+    ) in configured
     assert "formatter = generic\n" in configured
 
 
