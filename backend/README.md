@@ -48,6 +48,11 @@ make create-site
     make install
     ```
 
+The Plone version in `pyproject.toml` and `version.txt` must match.
+`version.txt` selects the local release constraints; Docker builds use the
+`PLONE_VERSION` build argument. When upgrading, also check the Docker image
+defaults, `.env` overrides, and version overrides in `mx.ini`.
+
 ### Optional Datadog tracing
 
 The backend includes an opt-in WSGI integration for Datadog. Tracing is disabled

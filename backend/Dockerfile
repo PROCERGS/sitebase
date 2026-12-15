@@ -1,7 +1,9 @@
 # syntax=docker/dockerfile:1
-ARG PLONE_VERSION=6.1.1
-ARG PROD_CONFIG_IMAGE=plone/server-prod-config:6.1.1
+ARG PLONE_VERSION=6.1.7
+ARG PROD_CONFIG_IMAGE=plone/server-prod-config:6.1.7
 FROM plone/server-builder:${PLONE_VERSION} AS builder
+
+ARG PLONE_VERSION
 
 WORKDIR /app
 
@@ -18,6 +20,7 @@ RUN <<EOT
     cd /app/src
     # remove potentially existing virtualenv from local build
     rm -rf .venv
+    echo "-c https://dist.plone.org/release/${PLONE_VERSION}/constraints.txt" > requirements.txt
     ../bin/mxdev -c mx.ini
     ../bin/uv pip install -r requirements-mxdev.txt
     bash /app/scripts/add_packages.sh "../bin/uv" "${ADD_PACKAGES}"

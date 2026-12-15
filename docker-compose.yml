@@ -90,7 +90,7 @@ services:
       context: ./backend
       args:
         - PLONE_VERSION=${PLONE_VERSION}
-        - PROD_CONFIG_IMAGE=${BACKEND_PROD_CONFIG_IMAGE:-plone/server-prod-config:6.1.1}
+        - PROD_CONFIG_IMAGE=${BACKEND_PROD_CONFIG_IMAGE:-plone/server-prod-config:6.1.7}
         - ADD_PACKAGES=${BACKEND_ADD_PACKAGES}
     environment:
       RELSTORAGE_DSN: "dbname='${DB_NAME:-plone}' user='${DB_NAME:-plone}' host='${DB_HOST:-db}' password='${DB_PASSWORD:-NwUNXCDsHSsd}' port='${DB_PORT:-5432}'"

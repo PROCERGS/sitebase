@@ -24,7 +24,7 @@ classifiers = [
 ]
 dependencies = [
     "ddtrace>=2.20.0,<3.0.0",
-    "Products.CMFPlone==6.1.1",
+    "Products.CMFPlone==6.1.7",
     "plone.api",
     "plone.restapi",
     "plone.volto",
