@@ -5,6 +5,16 @@
     i18n_domain="procergs.sitebase"
     >
 
-  <!-- -*- extra stuff goes here -*- -->
+  <adapter name="socialmedia"
+           for="* procergs.sitebase.interfaces.IBrowserLayer"
+           factory=".social.SocialPanel" />
+  <adapter name="site"
+           for="* procergs.sitebase.interfaces.IBrowserLayer"
+           factory=".social.SocialSite" />
+  <plone:service method="GET" name="@site"
+                 for="plone.restapi.bbb.IPloneSiteRoot"
+                 layer="procergs.sitebase.interfaces.IBrowserLayer"
+                 permission="zope2.View"
+                 factory=".social.SocialSiteGet" />
 
 </configure>

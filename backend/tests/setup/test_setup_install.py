@@ -1,4 +1,5 @@
 from procergs.sitebase import PACKAGE_NAME
+from Products.GenericSetup.upgrade import listUpgradeSteps
 
 
 class TestSetupInstall:
@@ -14,4 +15,19 @@ class TestSetupInstall:
 
     def test_latest_version(self, profile_last_version):
         """Test latest version of default profile."""
-        assert profile_last_version(f"{PACKAGE_NAME}:default") == "1000"
+        assert profile_last_version(f"{PACKAGE_NAME}:default") == "1002"
+
+    def test_social_upgrade_preserves_profiles(self, portal):
+        from plone.registry.interfaces import IRegistry
+        from zope.component import getUtility
+
+        registry = getUtility(IRegistry)
+        registry["plone.procergs_social_instagram"] = "https://example.org/rs"
+        del registry.records["plone.procergs_social_youtube"]
+        steps = listUpgradeSteps(
+            portal.portal_setup, f"{PACKAGE_NAME}:default", ("1001",)
+        )
+        step = next(item for item in steps if item["dest"] == ("1002",))
+        step["step"].doStep(portal.portal_setup)
+        assert registry["plone.procergs_social_instagram"] == "https://example.org/rs"
+        assert not registry["plone.procergs_social_youtube"]
